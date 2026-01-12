@@ -1,7 +1,6 @@
 import time
 import threading
 import logging
-from app.config import BOT_TOKEN
 from app.presentation.telegram.bot import create_bot
 from app.infrastructure.sqlite.db import init_db
 from app.infrastructure.sqlite.uow import SqliteUnitOfWork
@@ -12,7 +11,13 @@ from app.application.services.statistics import StatisticsService
 from app.application.services.goals import GoalService
 from app.application.services.reminders import ReminderService
 from app.application.services.export_data import ExportService
+import os
+from dotenv import load_dotenv
+load_dotenv()
 
+BOT_TOKEN = os.getenv("BOT_TOKEN")
+if not BOT_TOKEN:
+    raise RuntimeError("BOT_TOKEN is not set. Create .env or set environment variable.")
 
 logging.basicConfig(level=logging.INFO)
 
